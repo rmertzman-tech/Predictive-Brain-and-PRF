@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Predictive Self: From Brain to Beliefs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .concept-btn.active {
+            background-color: #1d4ed8; /* blue-700 */
+        }
+        .content-pane {
+            display: none;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .content-pane.active {
+            display: block;
+        }
+        .analysis-pane {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">The Predictive Self</h1>
+            <p class="mt-2 text-lg text-gray-600">Connecting the Predictive Brain to the Personal Reality Framework</p>
+        </header>
+
+        <!-- Component 1: Core Concept Explorer -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Core Concept Explorer</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <button class="concept-btn col-span-1 md:col-start-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-concept="model">Internal Model</button>
+                    <button class="concept-btn col-span-1 md:col-start-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-concept="prediction">Prediction vs. Sensory Data</button>
+                    <button class="concept-btn col-span-1 md:col-start-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-concept="error">Prediction Error</button>
+                    <button class="concept-btn col-span-1 md:col-start-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-concept="weighting">Precision Weighting (Attention)</button>
+                    <button class="concept-btn col-span-1 md:col-start-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-concept="cycles">Locked-in Cycles</button>
+                    <button class="concept-btn col-span-1 md:col-start-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-concept="hacking">Intervention / Hacking</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Left Column: Predictive Brain -->
+                    <div class="border-r-0 md:border-r md:pr-6 border-gray-200">
+                        <h3 class="text-2xl font-bold mb-4 text-center text-sky-700">🧠 The Predictive Brain</h3>
+                        <div id="brain-content" class="space-y-4">
+                            <!-- Model -->
+                            <div id="model-brain" class="content-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Internal Model</h4>
+                                <p class="mt-1">The brain maintains a constantly-running model of the world and body to predict sensory input before it arrives. It's constantly running a simulation of reality.</p>
+                            </div>
+                            <!-- Prediction -->
+                            <div id="prediction-brain" class="content-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Prediction vs. Sensory Data</h4>
+                                <p class="mt-1">The brain's "top-down" predictions (what it expects) are constantly compared against "bottom-up" sensory information (what the senses are actually reporting).</p>
+                            </div>
+                            <!-- Error -->
+                            <div id="error-brain" class="content-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Prediction Error</h4>
+                                <p class="mt-1">When sensory data doesn't match the prediction, the brain generates an "error" signal. This is the "news" that updates the model, carrying the currently unexplained information.</p>
+                            </div>
+                             <!-- Weighting -->
+                            <div id="weighting-brain" class="content-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Precision Weighting (Attention)</h4>
+                                <p class="mt-1">The brain dynamically adjusts the "volume" (precision) on predictions vs. sensory data. High-precision predictions (like "faces are convex") can overwrite contradictory sensory input, creating illusions.</p>
+                            </div>
+                            <!-- Cycles -->
+                            <div id="cycles-brain" class="content-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Locked-in Cycles</h4>
+                                <p class="mt-1">The brain can get stuck in spuriously self-confirming cycles. A strong prediction alters experience (e.g., feeling pain), which then seems to confirm the prediction, making it even stronger.</p>
+                            </div>
+                             <!-- Hacking -->
+                            <div id="hacking-brain" class="content-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Intervention / Hacking</h4>
+                                <p class="mt-1">We can "hack" the system with placebos, VR, or Pain Reprocessing Theory to install better, more helpful predictions that create positive self-confirming cycles.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column: PRF -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-center text-indigo-700">🧭 The Personal Reality Framework</h3>
+                         <div id="prf-content" class="space-y-4">
+                             <!-- Model -->
+                            <div id="model-prf" class="content-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Internal Model</h4>
+                                <p class="mt-1">The PRF is your comprehensive internal model for navigating ethical and social reality. It coordinates your beliefs, rules, and identity into a coherent whole.</p>
+                            </div>
+                             <!-- Prediction -->
+                            <div id="prediction-prf" class="content-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Prediction vs. Sensory Data</h4>
+                                <p class="mt-1">Your BROA+ (Beliefs, Rules, Ontologies, Authenticity) acts as your top-down predictive framework, which you test against real-world experiences and interactions (bottom-up data).</p>
+                            </div>
+                             <!-- Error -->
+                             <div id="error-prf" class="content-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Prediction Error</h4>
+                                <p class="mt-1">A "coordination failure" or a direct challenge to your beliefs acts as a high-level prediction error, forcing you to update your PRF or engage in disambiguation to resolve the conflict.</p>
+                            </div>
+                             <!-- Weighting -->
+                            <div id="weighting-prf" class="content-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Precision Weighting (Attention)</h4>
+                                <p class="mt-1">Your "Truth-Commitment" (Operating System 1) is like assigning extremely high precision to your core BROA+ components, making them resistant to change and capable of shaping your experience to fit your worldview.</p>
+                            </div>
+                             <!-- Cycles -->
+                            <div id="cycles-prf" class="content-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Locked-in Cycles</h4>
+                                <p class="mt-1">A rigid PRF can lead to locked-in worldviews. Your beliefs (B) and rules (R) filter your experience, confirming your biases and preventing you from seeing alternative coordination possibilities.</p>
+                            </div>
+                              <!-- Hacking -->
+                            <div id="hacking-prf" class="content-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Intervention / Hacking</h4>
+                                <p class="mt-1">Developing "Meta-Constructor Capabilities" is the ultimate hack. It's the conscious ability to analyze and update your own PRF to improve your Temporal Coherence and coordination skills.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Component 2: Case Study Deconstructor -->
+        <section>
+            <h2 class="text-3xl font-bold text-center mb-8">Case Study Deconstructor</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-2xl font-bold mb-2">Case: The Construction Worker & The Nail</h3>
+                <p class="mb-4 bg-gray-100 p-4 rounded-lg">A construction worker falls onto a 15cm nail, which pierces his boot. He is in excruciating pain. At the hospital, doctors discover the nail passed harmlessly between his toes. The boot was injured, but the foot was not. The pain, however, was genuine.</p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button class="analysis-btn bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2 px-4 rounded-lg" data-analysis="brain">Analyze from Predictive Brain Perspective</button>
+                    <button class="analysis-btn bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg" data-analysis="prf">Analyze from PRF Perspective</button>
+                </div>
+
+                <div id="brain-analysis" class="mt-4 p-4 bg-sky-50 rounded-lg analysis-pane">
+                    <h4 class="font-bold text-lg text-sky-800">🧠 Predictive Brain Analysis</h4>
+                    <p class="mt-2">The worker's brain made a very high-precision prediction of severe tissue damage based on the powerful visual evidence of the nail in the boot. This top-down prediction of pain was so strong that it overrode the bottom-up sensory information from the foot, which was sending no 'pain' signals. This is a classic example of 'controlled hallucination' where the prediction dictates the experience.</p>
+                </div>
+
+                 <div id="prf-analysis" class="mt-4 p-4 bg-indigo-50 rounded-lg analysis-pane">
+                    <h4 class="font-bold text-lg text-indigo-800">🧭 PRF Analysis</h4>
+                    <p class="mt-2">The worker's **Personal Reality Framework (PRF)** instantly generated a coherent experience of injury. His **Beliefs** ('A nail through a boot causes severe damage') and **Rules** ('Such an injury is extremely painful') dominated his Unified Experience Vector. The result was an authentic, internally consistent experience of pain, even though it didn't match the external reality. The PRF prioritized coherence over accuracy in this high-stress moment.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Core Concept Explorer Logic
+    const conceptBtns = document.querySelectorAll('.concept-btn');
+    const contentPanes = document.querySelectorAll('.content-pane');
+
+    conceptBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const concept = btn.dataset.concept;
+
+            // Toggle active state for buttons
+            conceptBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Show relevant content panes
+            contentPanes.forEach(pane => {
+                if (pane.id.startsWith(concept)) {
+                    pane.classList.add('active');
+                } else {
+                    pane.classList.remove('active');
+                }
+            });
+        });
+    });
+
+    // Case Study Deconstructor Logic
+    const analysisBtns = document.querySelectorAll('.analysis-btn');
+    const analysisPanes = document.querySelectorAll('.analysis-pane');
+
+    analysisBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const analysisType = btn.dataset.analysis;
+            const targetPane = document.getElementById(`${analysisType}-analysis`);
+            
+            // Simple toggle logic
+            if (targetPane.style.display === 'block') {
+                targetPane.style.display = 'none';
+            } else {
+                analysisPanes.forEach(pane => pane.style.display = 'none'); // Hide others
+                targetPane.style.display = 'block';
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
