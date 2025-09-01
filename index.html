@@ -23,6 +23,25 @@
         .analysis-pane {
             display: none;
         }
+        .ct-btn.active {
+            background-color: #0d9488; /* teal-600 */
+            transform: scale(1.05);
+        }
+        .ct-pane {
+            display: none;
+        }
+        .example {
+            border-left: 3px solid #60a5fa; /* blue-400 */
+            padding-left: 0.75rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+         .example-prf {
+            border-left: 3px solid #818cf8; /* indigo-400 */
+            padding-left: 0.75rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -35,7 +54,7 @@
 
         <!-- Component 1: Core Concept Explorer -->
         <section class="mb-16">
-            <h2 class="text-3xl font-bold text-center mb-8">Core Concept Explorer</h2>
+            <h2 class="text-3xl font-bold text-center mb-8">1. Core Concept Explorer</h2>
             <div class="bg-white p-6 rounded-xl shadow-lg">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                     <button class="concept-btn col-span-1 md:col-start-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-concept="model">Internal Model</button>
@@ -124,8 +143,8 @@
         </section>
 
         <!-- Component 2: Case Study Deconstructor -->
-        <section>
-            <h2 class="text-3xl font-bold text-center mb-8">Case Study Deconstructor</h2>
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">2. Case Study Deconstructor</h2>
             <div class="bg-white p-6 rounded-xl shadow-lg">
                 <h3 class="text-2xl font-bold mb-2">Case: The Construction Worker & The Nail</h3>
                 <p class="mb-4 bg-gray-100 p-4 rounded-lg">A construction worker falls onto a 15cm nail, which pierces his boot. He is in excruciating pain. At the hospital, doctors discover the nail passed harmlessly between his toes. The boot was injured, but the foot was not. The pain, however, was genuine.</p>
@@ -146,23 +165,112 @@
                 </div>
             </div>
         </section>
+        
+        <!-- Component 3: Critical Thinking Toolkit -->
+        <section>
+            <h2 class="text-3xl font-bold text-center mb-8">3. Critical Thinking Toolkit</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <p class="text-center text-gray-600 mb-6">Explore how critical thinking skills are the conscious tools we use to manage and debug the automatic processes of our predictive brains.</p>
+                <div class="flex flex-wrap justify-center gap-4 mb-6">
+                    <button class="ct-btn bg-teal-500 hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-ct="deduction">Deduction</button>
+                    <button class="ct-btn bg-teal-500 hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-ct="induction">Induction</button>
+                    <button class="ct-btn bg-teal-500 hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-ct="abduction">Abduction</button>
+                    <button class="ct-btn bg-teal-500 hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-ct="analogy">Analogy</button>
+                    <button class="ct-btn bg-teal-500 hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition" data-ct="biases">Biases & Fallacies</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Left Column: Predictive Brain Perspective -->
+                    <div class="border-r-0 md:border-r md:pr-6 border-gray-200">
+                        <h3 class="text-2xl font-bold mb-4 text-center text-sky-700">🧠 Predictive Brain Perspective</h3>
+                        <div class="space-y-4">
+                            <!-- Deduction -->
+                            <div id="deduction-brain-ct" class="ct-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Deduction (Top-Down)</h4>
+                                <p class="mt-1">This is the brain's default operation. It applies a general model to predict a specific outcome. Its constant top-down predictions are a form of rapid, unconscious deduction.</p>
+                                <p class="example"><strong>Example:</strong> The brain's model "Faces are convex" leads to the prediction that the hollow side of a mask will look convex, overriding visual data.</p>
+                            </div>
+                            <!-- Induction -->
+                            <div id="induction-brain-ct" class="ct-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Induction (Bottom-Up)</h4>
+                                <p class="mt-1">This is how the brain learns. Specific sensory data that create <span class="font-semibold">prediction errors</span> force the brain to update its general models. It's learning from experience.</p>
+                                <p class="example"><strong>Example:</strong> After repeatedly expecting a call, the brain builds a general model that can trigger a "phantom phone vibration" even when no call occurs.</p>
+                            </div>
+                            <!-- Abduction -->
+                            <div id="abduction-brain-ct" class="ct-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Abduction (Best Guess)</h4>
+                                <p class="mt-1">Faced with ambiguous sensory data, the brain instantly generates the "best guess" or hypothesis that minimizes prediction error and makes the world seem predictable again.</p>
+                                <p class="example"><strong>Example:</strong> Hearing a loud bang, your brain infers the most likely cause (a car backfiring) to explain the surprising sensory data, rather than considering less likely options (a gunshot).</p>
+                            </div>
+                            <!-- Analogy -->
+                            <div id="analogy-brain-ct" class="ct-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Analogy (Pattern Matching)</h4>
+                                <p class="mt-1">The brain bootstraps new predictions by applying patterns from known models to new, similar situations. It's a shortcut to reduce initial prediction error when facing novelty.</p>
+                                <p class="example"><strong>Example:</strong> The brain uses its predictive model for "driving a car" to quickly generate a usable, if imperfect, model for "driving a truck."</p>
+                            </div>
+                            <!-- Biases -->
+                            <div id="biases-brain-ct" class="ct-pane p-4 bg-sky-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Biases & Fallacies (Systematic Errors)</h4>
+                                <p class="mt-1"><span class="font-semibold">Confirmation Bias</span> is the brain assigning high precision to confirming data and low precision to disconfirming prediction errors. It's a feature of an efficient, but not always accurate, system.</p>
+                                <p class="example"><strong>Example (Confirmation Bias):</strong> A political supporter only consumes news from sources that confirm their beliefs. The brain assigns high precision (importance) to this data and low precision (dismissal) to contradictory articles (prediction errors), strengthening the model's certainty without improving its accuracy.</p>
+                                <p class="example"><strong>Example (Availability Heuristic):</strong> After seeing news of a plane crash, a person becomes afraid of flying. The vivid, emotionally charged "plane crash" model is more easily available for prediction than the abstract statistical data showing air travel is safe.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column: PRF Perspective -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-center text-indigo-700">🧭 PRF Perspective</h3>
+                         <div class="space-y-4">
+                             <!-- Deduction -->
+                            <div id="deduction-prf-ct" class="ct-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Deduction (Applying Rules)</h4>
+                                <p class="mt-1">This is the application of your established <span class="font-semibold">Rules (R)</span> and <span class="font-semibold">Ontologies (O)</span>. You use your core principles to draw conclusions about specific ethical or social situations.</p>
+                                <p class="example-prf"><strong>Example:</strong> Your PRF contains the Rule "Promises should be kept." When faced with a specific situation, you deduce "I made a promise, therefore I must keep it."</p>
+                            </div>
+                            <!-- Induction -->
+                            <div id="induction-prf-ct" class="ct-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Induction (Building Beliefs)</h4>
+                                <p class="mt-1">This is how your <span class="font-semibold">Beliefs (B)</span> are formed over time. Repeated coordination successes or failures (high-level prediction errors) lead you to generalize new principles from your "Assembly History."</p>
+                                <p class="example-prf"><strong>Example:</strong> After several successful projects with a team (specific events), your PRF forms a new general Belief: "This team is highly competent and trustworthy."</p>
+                            </div>
+                            <!-- Abduction -->
+                            <div id="abduction-prf-ct" class="ct-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Abduction (Disambiguation)</h4>
+                                <p class="mt-1">This is the core of the <span class="font-semibold">disambiguation process</span>. Faced with an ambiguous statement (e.g., "we need justice"), your PRF generates the best interpretation that maintains your Temporal Coherence and enables coordination.</p>
+                                <p class="example-prf"><strong>Example:</strong> Your friend is unusually quiet. Your PRF infers the "best explanation" is that they are upset about something, based on your prior models of their behavior.</p>
+                            </div>
+                            <!-- Analogy -->
+                            <div id="analogy-prf-ct" class="ct-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Analogy (A Coordination Capability)</h4>
+                                <p class="mt-1">This is a crucial <span class="font-semibold">Coordination Capability (C)</span>. You use an analogy to map a solution from a known problem onto a new one, or to understand another person's PRF by comparing it to your own.</p>
+                                <p class="example-prf"><strong>Example:</strong> A city planner uses another city's successful public transit system as an analogy to design a new system, mapping concepts and solutions from one context to another.</p>
+                            </div>
+                            <!-- Biases -->
+                            <div id="biases-prf-ct" class="ct-pane p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-lg">Biases & Fallacies (Rigid PRF)</h4>
+                                <p class="mt-1">These represent a rigid PRF with poor <span class="font-semibold">Meta-Constructor Capability</span>. The "Truth-Commitment" OS has assigned such high precision to certain Beliefs that it ignores coordination failures that would challenge them.</p>
+                                <p class="example-prf"><strong>Example (Confirmation Bias):</strong> A manager with a Belief (B) that "younger employees are less reliable" pays more attention to instances of tardiness from junior staff while overlooking similar behavior from senior staff. Their PRF actively ignores prediction errors that challenge this core belief.</p>
+                                <p class="example-prf"><strong>Example (Ad Hominem Fallacy):</strong> In a debate, instead of addressing the data presented (a prediction error to their model), a person attacks the presenter's character. This is a strategy to dismiss the prediction error without having to update their rigid PRF, demonstrating poor Meta-Constructor Capability.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    // Core Concept Explorer Logic
+    // Component 1: Core Concept Explorer Logic
     const conceptBtns = document.querySelectorAll('.concept-btn');
     const contentPanes = document.querySelectorAll('.content-pane');
 
     conceptBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const concept = btn.dataset.concept;
-
-            // Toggle active state for buttons
             conceptBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
-            // Show relevant content panes
             contentPanes.forEach(pane => {
                 if (pane.id.startsWith(concept)) {
                     pane.classList.add('active');
@@ -173,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Case Study Deconstructor Logic
+    // Component 2: Case Study Deconstructor Logic
     const analysisBtns = document.querySelectorAll('.analysis-btn');
     const analysisPanes = document.querySelectorAll('.analysis-pane');
 
@@ -181,14 +289,31 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const analysisType = btn.dataset.analysis;
             const targetPane = document.getElementById(`${analysisType}-analysis`);
-            
-            // Simple toggle logic
             if (targetPane.style.display === 'block') {
                 targetPane.style.display = 'none';
             } else {
-                analysisPanes.forEach(pane => pane.style.display = 'none'); // Hide others
+                analysisPanes.forEach(pane => pane.style.display = 'none');
                 targetPane.style.display = 'block';
             }
+        });
+    });
+
+    // Component 3: Critical Thinking Toolkit Logic
+    const ctBtns = document.querySelectorAll('.ct-btn');
+    const ctPanes = document.querySelectorAll('.ct-pane');
+
+    ctBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const ctConcept = btn.dataset.ct;
+            ctBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            ctPanes.forEach(pane => {
+                if (pane.id.startsWith(ctConcept)) {
+                    pane.style.display = 'block';
+                } else {
+                    pane.style.display = 'none';
+                }
+            });
         });
     });
 });
@@ -196,3 +321,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </body>
 </html>
+
